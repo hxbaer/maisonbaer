@@ -1,0 +1,41 @@
+---
+layout: null
+---
+{%- assign l = site.data.legal -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+<title>{{ l.seo_title | escape }}</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://www.maisonbaer.ch/legal.html">
+<style>
+.legal{padding-top:64px;padding-bottom:96px}
+.legal h1{grid-column:1 / -1;font-family:var(--serif);font-weight:400;font-size:clamp(52px,7vw,96px);line-height:.95;letter-spacing:-.02em;margin-bottom:40px}
+.legal .docs{grid-column:4 / span 7;display:flex;flex-direction:column}
+.legal section{border-top:1px solid var(--line);padding:28px 0}
+.legal h2{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.legal p,.legal address{font-size:17px;line-height:1.65;color:var(--text);font-style:normal}
+.legal p+p{margin-top:12px}
+.legal a{color:var(--ink);border-bottom:1px solid var(--line)}
+.legal a:hover{color:var(--red);border-color:var(--red)}
+@media (max-width:900px){.legal{padding-top:32px;padding-bottom:64px}.legal .docs{grid-column:1 / -1}}
+</style>
+</head>
+<body>
+{% include nav.html current="legal.html" %}
+<main>
+  <div class="wrap grid legal">
+    <h1>{{ l.title | escape }}</h1>
+    <div class="docs">
+      {%- for sec in l.sections %}
+      <section>
+        <h2>{{ sec.heading | escape }}</h2>{{ sec.body }}
+      </section>
+      {%- endfor %}
+    </div>
+  </div>
+</main>
+{% include footer.html current="legal.html" %}
+</body>
+</html>

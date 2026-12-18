@@ -1,0 +1,68 @@
+---
+layout: null
+---
+{%- assign d = site.data.history -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+<title>{{ d.seo.title | escape }}</title>
+<meta name="robots" content="index,follow">
+<meta name="description" content="{{ d.seo.description | escape }}">
+<link rel="canonical" href="https://www.maisonbaer.ch/history.html">
+<meta property="og:title" content="{{ d.seo.title | escape }}">
+<meta property="og:description" content="{{ d.seo.description | escape }}">
+<meta property="og:image" content="https://www.maisonbaer.ch/og.jpg">
+<meta property="og:url" content="https://www.maisonbaer.ch/history.html">
+<meta property="og:site_name" content="Maison Baer">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.intro{padding-top:64px;padding-bottom:72px;align-items:end}
+.intro .head{grid-column:span 8;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.intro .crest{width:96px;height:auto}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,7.6vw,112px);line-height:.92;letter-spacing:-.025em}
+.wide img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:20px}
+.story{padding-top:96px;padding-bottom:96px}
+.story .body{grid-column:4 / span 6;font-size:20px}
+.story .body p:first-child{font-family:var(--serif);font-size:34px;line-height:1.2;color:var(--ink)}
+.quote{background:var(--red);color:#fff}
+.quote p{padding:104px 0;max-width:980px;margin:0 auto;text-align:center;font-family:var(--serif);font-style:italic;font-size:clamp(36px,4.6vw,64px);line-height:1.1}
+.back{padding-top:72px;padding-bottom:96px;display:flex;justify-content:center}
+@media (max-width:900px){
+  .intro{padding-top:32px;padding-bottom:40px}
+  .intro .head{grid-column:1 / -1}
+  .wide img{aspect-ratio:4/3}
+  .story{padding-top:56px;padding-bottom:56px}
+  .story .body{grid-column:1 / -1;font-size:18px}
+  .story .body p:first-child{font-size:28px}
+  .quote p{padding:64px 0}
+}
+</style>
+</head>
+<body>
+{% include nav.html current="history.html" %}
+<main>
+  <section class="wrap grid intro">
+    <div class="head">
+      <img class="crest" src="/img/maison-baer-wappen.webp" alt="The arms of the Baer family" width="344" height="500">
+      <p class="eyebrow">{{ d.eyebrow | escape }}</p>
+      <h1>{{ d.heading | escape }}</h1>
+    </div>
+  </section>
+  <div class="wrap wide">
+    <img src="{{ d.image.image }}" alt="{{ d.image.alt | escape }}" width="2000" height="1333">
+  </div>
+  <section class="wrap grid story">
+    <div class="body">
+      {%- for p in d.paragraphs %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+    </div>
+  </section>
+  <section class="quote"><div class="wrap"><p>{{ d.quote | escape }}</p></div></section>
+  <div class="wrap back"><a class="pill" href="/membership.html#request">{{ site.data.site.nav_button | escape }}</a></div>
+</main>
+{% include footer.html current="history.html" %}
+</body>
+</html>

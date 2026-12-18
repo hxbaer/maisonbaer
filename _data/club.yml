@@ -1,0 +1,37 @@
+# Startseite "The Club" von maisonbaer.ch. Bearbeitung über Pages CMS (app.pagescms.org).
+heading_1: One long evening.
+heading_2: Never served twice.
+intro: A private dinner club in Zürich, for people who would rather listen than impress.
+hero_image:
+  image: /img/maison-baer-tafel.webp
+  alt: A long table set for dinner, with candles and white plates
+ticker:
+- A menu never served twice
+- Rather listen than impress
+- The name and arms of an old Zürich family
+- By introduction only
+club_eyebrow: The Club
+club_heading: A conversation that decides for itself when it ends.
+paragraphs:
+- One long evening, a menu that is never served twice, and a conversation that decides for itself when it ends.
+- 'The idea is simple: to bring together people who would rather listen than impress.'
+- Membership is offered <em>on request</em>, through those already at the table.
+club_image:
+  image: /img/maison-baer-abend.webp
+  alt: Friends laughing at a table in candlelight
+history_eyebrow: History
+history_heading: The name and arms of an old Zürich family.
+history_text: The people most worth knowing rarely meet by chance. The club brings them to the same table. Not to network, but to talk.
+history_link: Read the history
+history_image:
+  image: /img/maison-baer-grossmuenster.webp
+  alt: The Grossmünster and Lake Zurich from above
+membership_eyebrow: Membership
+membership_heading_1: Introduced by
+membership_heading_2: two.
+membership_text: A new member is introduced by two who have already sat at the table. Invitations are sent for each evening, a few weeks ahead.
+seo:
+  title: Maison Baer – Private Dinner Club in Zürich, Switzerland
+  description: Maison Baer is a private dinner club in Zürich. One long evening, a menu never served twice, and a conversation that decides for itself when it ends.
+  share_description: A private dinner club in Zürich
+  share_image: /og.jpg

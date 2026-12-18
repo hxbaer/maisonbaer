@@ -1,0 +1,286 @@
+# Pages CMS – https://app.pagescms.org (Login mit GitHub, Repo hxbaer/maisonbaer wählen)
+media:
+  input: img
+  output: /img
+  extensions:
+  - webp
+  - jpg
+  - jpeg
+  - png
+content:
+- name: club
+  label: The Club (Startseite)
+  type: file
+  path: _data/club.yml
+  fields:
+  - name: heading_1
+    label: Überschrift Zeile 1
+    type: string
+  - name: heading_2
+    label: Überschrift Zeile 2 (rot, kursiv)
+    type: string
+  - name: intro
+    label: Kurztext neben der Überschrift
+    type: text
+  - name: hero_image
+    label: Grosses Bild oben
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Querformat, mind. 2000 px breit, WebP.
+    - name: alt
+      label: Bildbeschreibung (Alt-Text)
+      type: string
+  - name: ticker
+    label: Rotes Laufband
+    type: string
+    list: true
+  - name: club_eyebrow
+    label: The Club – Kleintitel
+    type: string
+  - name: club_heading
+    label: The Club – Überschrift
+    type: string
+  - &id001
+    name: paragraphs
+    label: Absätze
+    type: text
+    list: true
+    description: Einfaches HTML erlaubt, z.B. <em>kursiv</em>.
+  - name: club_image
+    label: The Club – Bild
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Querformat 3:2, ca. 1600 px breit, WebP.
+    - name: alt
+      label: Bildbeschreibung (Alt-Text)
+      type: string
+  - name: history_eyebrow
+    label: History – Kleintitel
+    type: string
+  - name: history_heading
+    label: History – Überschrift
+    type: string
+  - name: history_text
+    label: History – Text
+    type: text
+  - name: history_link
+    label: History – Linktext
+    type: string
+  - name: history_image
+    label: History – Bild im Bogen
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Hochformat oder Quadrat, ca. 1400 px, WebP.
+    - name: alt
+      label: Bildbeschreibung (Alt-Text)
+      type: string
+  - name: membership_eyebrow
+    label: Membership – Kleintitel
+    type: string
+  - name: membership_heading_1
+    label: Membership – Überschrift
+    type: string
+  - name: membership_heading_2
+    label: Membership – rotes Wort
+    type: string
+  - name: membership_text
+    label: Membership – Text
+    type: text
+  - name: seo
+    label: SEO & Teilen
+    type: object
+    fields:
+    - name: title
+      label: Seitentitel
+      type: string
+    - name: description
+      label: Beschreibung für Google
+      type: text
+    - name: share_description
+      label: Beschreibung in Link-Vorschauen
+      type: string
+    - name: share_image
+      label: Pfad zum Vorschaubild
+      type: string
+      description: 1200 × 630 px; Standard /og.jpg
+- name: history
+  label: History
+  type: file
+  path: _data/history.yml
+  fields:
+  - name: eyebrow
+    label: Kleintitel
+    type: string
+  - name: heading
+    label: Überschrift
+    type: string
+  - *id001
+  - name: quote
+    label: Zitat im roten Band
+    type: text
+  - name: image
+    label: Grosses Bild
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Querformat, mind. 2000 px breit, WebP.
+    - name: alt
+      label: Bildbeschreibung (Alt-Text)
+      type: string
+  - name: seo
+    label: SEO
+    type: object
+    fields:
+    - name: title
+      label: Seitentitel
+      type: string
+    - name: description
+      label: Beschreibung für Google
+      type: text
+- name: membership
+  label: Membership
+  type: file
+  path: _data/membership.yml
+  fields:
+  - name: eyebrow
+    label: Kleintitel
+    type: string
+  - name: heading_1
+    label: Überschrift
+    type: string
+  - name: heading_2
+    label: Rotes Wort
+    type: string
+  - *id001
+  - name: button
+    label: Button- und Formulartitel
+    type: string
+  - name: request_email
+    label: Empfänger der Anfragen
+    type: string
+    description: Läuft über FormSubmit. Eine neue Adresse muss nach der ersten Anfrage per Bestätigungsmail freigeschaltet werden.
+  - name: thanks_title
+    label: Danke-Titel
+    type: string
+  - name: thanks_text
+    label: Danke-Text
+    type: string
+  - name: image
+    label: Grosses Bild (Bogen)
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Querformat 3:2, ca. 1600 px, WebP.
+    - name: alt
+      label: Bildbeschreibung (Alt-Text)
+      type: string
+  - name: image_2
+    label: Kleines Bild
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Querformat, ca. 1400 px, WebP.
+    - name: alt
+      label: Bildbeschreibung (Alt-Text)
+      type: string
+  - name: seo
+    label: SEO
+    type: object
+    fields:
+    - name: title
+      label: Seitentitel
+      type: string
+    - name: description
+      label: Beschreibung für Google
+      type: text
+- name: site
+  label: Menü & Footer
+  type: file
+  path: _data/site.yml
+  fields:
+  - name: nav
+    label: Menüpunkte
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: Text
+      type: string
+    - name: page
+      label: Seite
+      type: select
+      options:
+        values:
+        - index.html
+        - history.html
+        - membership.html
+        - legal.html
+  - name: nav_button
+    label: Roter Button im Menü
+    type: string
+  - name: footer_text
+    label: Footer-Zeile
+    type: string
+  - name: legal_label
+    label: Text des Legal-Links im Footer
+    type: string
+- name: legal
+  label: Legal Notice
+  type: file
+  path: _data/legal.yml
+  fields:
+  - name: title
+    label: Überschrift
+    type: string
+  - name: seo_title
+    label: Seitentitel (Browser-Tab)
+    type: string
+  - name: sections
+    label: Abschnitte
+    type: object
+    list: true
+    fields:
+    - name: heading
+      label: Überschrift
+      type: string
+    - name: body
+      label: Text
+      type: rich-text
+- name: notfound
+  label: Fehlerseite (404)
+  type: file
+  path: _data/notfound.yml
+  fields:
+  - name: seo_title
+    label: Seitentitel
+    type: string
+  - name: eyebrow
+    label: Kleintitel
+    type: string
+  - name: heading_1
+    label: Überschrift Zeile 1
+    type: string
+  - name: heading_2
+    label: Überschrift Zeile 2 (rot)
+    type: string
+  - name: text
+    label: Text
+    type: text
+  - name: button
+    label: Button
+    type: string
