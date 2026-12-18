@@ -1,0 +1,8 @@
+{%- comment -%} Setzt die Sprachvariablen: L (alle Texte der Sprache), S (Menü/Footer), I (Bilder), p (Pfad-Präfix), alt_key (Alt-Text-Feld) {%- endcomment -%}
+{%- if page.lang == "de" -%}
+{%- assign L = site.data.de -%}{%- assign p = "/de" -%}{%- assign alt_key = "alt_de" -%}
+{%- else -%}
+{%- assign L = site.data.en -%}{%- assign p = "" -%}{%- assign alt_key = "alt_en" -%}
+{%- endif -%}
+{%- assign S = L.site -%}
+{%- assign I = site.data.images -%}

@@ -1,0 +1,24 @@
+# Impressum (Deutsch). Bearbeitung über Pages CMS (app.pagescms.org).
+title: Impressum
+seo_title: Impressum · Maison Baer
+sections:
+- heading: Verantwortlich für diese Website
+  body: |-
+    <address>
+      Maison Baer<br>
+      Zürich, Schweiz<br>
+      <a href="mailto:membership@maisonbaer.ch">membership@maisonbaer.ch</a>
+    </address>
+- heading: Haftungsausschluss
+  body: |-
+    <p>Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Haftungsansprüche für materielle oder immaterielle Schäden, die aus dem Zugriff auf die hier veröffentlichten Informationen, ihrer Nutzung oder dem Vertrauen darauf entstehen, sind ausgeschlossen, soweit das Gesetz dies zulässt.</p>
+- heading: Externe Links
+  body: |-
+    <p>Verweise auf Websites Dritter liegen ausserhalb unseres Verantwortungsbereichs. Der Zugriff auf solche Websites und ihre Nutzung erfolgen auf eigene Gefahr.</p>
+- heading: Urheberrecht
+  body: |-
+    <p>Alle Texte, Grafiken und das Wappen auf dieser Website gehören Maison Baer. Jede Vervielfältigung bedarf der vorherigen schriftlichen Zustimmung.</p>
+- heading: Datenschutz
+  body: |-
+    <p>Diese Website verwendet keine Cookies, keine Analyse- und keine Tracking-Dienste. Sie wird auf GitHub Pages (GitHub, Inc., USA) betrieben. Beim Aufruf einer Seite verarbeitet GitHub technische Daten wie die IP-Adresse, um die Seite auszuliefern und den Dienst sicher zu halten. Alle Schriften und Bilder werden von dieser Website selbst geladen; es werden keine Daten an andere Dienste weitergegeben.</p>
+    <p>Anfragen über das Formular auf dieser Website werden vom Formulardienst FormSubmit (formsubmit.co) an Maison Baer übermittelt. Personenbezogene Daten, die per Formular oder E-Mail gesendet werden, dienen ausschliesslich der Beantwortung der Anfrage und werden nicht an Dritte weitergegeben. Fragen zu Ihren Daten richten Sie bitte an <a href="mailto:membership@maisonbaer.ch">membership@maisonbaer.ch</a>.</p>

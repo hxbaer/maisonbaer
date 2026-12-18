@@ -1,24 +1,23 @@
-# Maison Baer
+# maisonbaer.ch
 
-Website for Maison Baer, a private dinner club in Zürich.
+Website von Maison Baer, einem privaten Dinner Club in Zürich. Gebaut mit Jekyll auf GitHub Pages, zweisprachig:
 
-Live (GitHub Pages): https://www.maisonbaer.ch/
+- Englisch: `/`, `/history.html`, `/membership.html`, `/legal.html`
+- Deutsch: `/de/`, `/de/history.html`, `/de/membership.html`, `/de/legal.html`
 
-## Files
+## Inhalte bearbeiten
 
-- `index.html`: The Club (home page): headline, table photo, red ticker, club, history and membership teasers.
-- `history.html`: History (name, arms, why the club exists). `house.html` forwards there.
-- `membership.html`: Membership (introduction by two guests, request form via FormSubmit; `/membership.html#request` opens the form directly).
-- `legal.html`: Legal Notice in English.
-- `404.html`: page shown for addresses that do not exist.
-- `_includes/head.html`: shared fonts, colours (cream, ink, cherry red) and header/footer styles.
-- `img/`: coat of arms and photos from Unsplash, used under the Unsplash License.
-- `og.jpg`: preview image for shared links (1200 × 630).
+Alle Texte und Bilder werden in [Pages CMS](https://app.pagescms.org) bearbeitet (Login mit GitHub, Repo `hxbaer/maisonbaer`).
 
-## Editing (Pages CMS)
+- Texte liegen je Sprache in `_data/en/` und `_data/de/`.
+- Bilder gelten für beide Sprachen und liegen in `_data/images.yml` (Dateien in `img/`).
+- Menü und Footer: `_data/en/site.yml` und `_data/de/site.yml`.
 
-Texts, images and SEO fields live in `_data/` (`club.yml`, `history.yml`, `membership.yml`, `site.yml`, `notfound.yml`, `legal.yml`) and are edited in Pages CMS: https://app.pagescms.org (sign in with GitHub, choose this repository). The fields are defined in `.pages.yml`. GitHub Pages builds the HTML pages with Jekyll; design and layout stay in the `.html` files.
+## Aufbau
 
-## Notes
-
-- Fonts: Instrument Serif and Inter Tight, self-hosted in `fonts/` (latin subset, from Fontsource; SIL Open Font License). No requests go to Google.
+- Die Seiten im Hauptordner und in `de/` sind nur kurze Hüllen. Sie legen Sprache und Adresse fest und laden die Vorlage aus `_includes/page-*.html`.
+- `_includes/head.html` enthält Schriften, Farben und gemeinsames CSS, `header.html` und `footer.html` Kopf- und Fusszeile.
+- Schriften: Cormorant Garamond und Inter Tight, selbst gehostet in `fonts/`.
+- Farben: Flaschengrün `#0F211B` / `#173129`, Champagner `#D9C6A5`, Elfenbein `#F4EFE6`.
+- Anfragen laufen über FormSubmit an membership@maisonbaer.ch.
+- Fotos: Unsplash.

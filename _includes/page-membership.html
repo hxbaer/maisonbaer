@@ -1,0 +1,134 @@
+{%- include setup.html -%}
+{%- assign d = L.membership -%}{%- assign seo_title = d.seo.title -%}{%- assign seo_description = d.seo.description -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+{% include head.html %}
+<meta name="robots" content="index,follow">
+<style>
+.mem{max-width:1320px;width:100%;margin:0 auto;padding:170px var(--pad) 130px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.mem .tx{grid-column:span 6;display:flex;flex-direction:column;gap:28px;align-items:flex-start}
+.mem h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,7.4vw,108px);line-height:.95}
+.mem .text{max-width:470px}
+.mem .text p:first-child{color:var(--ink)}
+.mem .pic{grid-column:8 / span 5}
+.mem .pic img{width:100%;aspect-ratio:3/4;object-fit:cover}
+/* Anfrageformular im Fenster */
+.req{margin:auto;border:0;padding:0;width:min(500px,calc(100% - 32px));max-height:calc(100% - 32px);background:var(--ink);color:var(--bg);box-shadow:0 30px 90px rgba(0,0,0,.5)}
+.req::backdrop{background:rgba(6,12,10,.72)}
+.req form,.req .done{padding:52px 44px 40px;display:flex;flex-direction:column;gap:10px}
+.req h2{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;margin-bottom:18px}
+.req label{color:#4E5A52;margin-top:6px}
+.req input,.req textarea{width:100%;font:400 17px/1.4 var(--sans);color:var(--bg);background:transparent;border:0;border-bottom:1px solid #B9B1A2;border-radius:0;padding:10px 0;margin-bottom:6px}
+.req input:focus,.req textarea:focus{outline:0;border-bottom-color:var(--bg)}
+.req textarea{resize:vertical;min-height:84px}
+.req button[type=submit]{margin-top:22px;width:100%;padding:18px;border:1px solid var(--bg);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.req button[type=submit]:hover,.req button[type=submit]:focus-visible{background:transparent;color:var(--bg)}
+.req button[disabled]{opacity:.6;cursor:default}
+.req .msg{font-size:14px;color:#4E5A52;min-height:20px;text-align:center}
+.req .x{position:absolute;top:12px;right:14px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:var(--bg);cursor:pointer}
+.req .x:hover{color:#6B5A3C}
+.req :focus-visible{outline-color:var(--bg)}
+.req .done p{font-size:17px;line-height:1.7;color:#4E5A52}
+@media (max-width:900px){
+  .mem{padding:120px var(--pad) 80px;display:flex;flex-direction:column;align-items:stretch;gap:48px}
+  .req form,.req .done{padding:48px 24px 28px}
+}
+</style>
+</head>
+<body>
+{% include header.html %}
+<main>
+  <section class="mem">
+    <div class="tx">
+      <p class="cap gold">{{ d.eyebrow | escape }}</p>
+      <h1>{{ d.heading_1 | escape }}<br><em>{{ d.heading_2 | escape }}</em></h1>
+      <div class="text">
+        {%- for para in d.paragraphs %}
+        <p>{{ para }}</p>
+        {%- endfor %}
+      </div>
+      <button class="cap btn" type="button" id="open-req" aria-haspopup="dialog" aria-controls="req">{{ d.button | escape }}</button>
+    </div>
+    <div class="pic"><img src="{{ I.membership.image }}" alt="{{ I.membership[alt_key] | escape }}" width="1200" height="1600"></div>
+  </section>
+  <dialog class="req" id="req" aria-labelledby="req-title">
+    <button class="x" type="button" aria-label="{{ S.close_label | escape }}" data-close>&times;</button>
+    <form id="req-form" action="https://formsubmit.co/{{ d.request_email }}" method="POST">
+      <h2 id="req-title">{{ d.button | escape }}</h2>
+      <input type="hidden" name="_subject" value="Maison Baer · {% if page.lang == 'de' %}Anfrage{% else %}Enquiry{% endif %}">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://www.maisonbaer.ch{{ p }}/membership.html#thanks">
+      <input type="hidden" name="Language" value="{{ page.lang | upcase }}">
+      <div hidden><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <label class="cap" for="f-name">{{ d.label_name | escape }}</label><input id="f-name" type="text" name="Name" autocomplete="name" required>
+      <label class="cap" for="f-mail">{{ d.label_email | escape }}</label><input id="f-mail" type="email" name="email" autocomplete="email" required>
+      <label class="cap" for="f-intro">{{ d.label_intro_1 | escape }}</label><input id="f-intro" type="text" name="Introduced by">
+      <label class="cap" for="f-intro2">{{ d.label_intro_2 | escape }}</label><input id="f-intro2" type="text" name="And by">
+      <label class="cap" for="f-about">{{ d.label_about | escape }}</label><textarea id="f-about" name="About" rows="3" maxlength="1500"></textarea>
+      <button class="cap" type="submit">{{ d.send | escape }}</button>
+      <p class="msg" role="status"></p>
+    </form>
+    <div class="done" hidden>
+      <h2 id="req-done-title" tabindex="-1">{{ d.thanks_title | escape }}</h2>
+      <p>{{ d.thanks_text | escape }}</p>
+    </div>
+  </dialog>
+</main>
+{% include footer.html %}
+<script>
+(() => {
+  const dialog = document.getElementById('req');
+  const form = document.getElementById('req-form');
+  const name = document.getElementById('f-name');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('.msg');
+  const confirmation = dialog.querySelector('.done');
+  const confirmationTitle = document.getElementById('req-done-title');
+  const texts = { sending: {{ d.sending | jsonify }}, nameMissing: {{ d.name_missing | jsonify }} };
+  const open = () => { if (!dialog.open) dialog.showModal(); if (confirmation.hidden) name.focus(); else confirmationTitle.focus(); };
+  document.getElementById('open-req').addEventListener('click', open);
+  document.querySelectorAll('[data-request]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); open(); }));
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const b = dialog.getBoundingClientRect();
+    if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) dialog.close();
+  });
+  name.addEventListener('input', () => name.setCustomValidity(''));
+  dialog.addEventListener('close', () => {
+    if (confirmation.hidden) return;
+    confirmation.hidden = true;
+    form.hidden = false;
+    dialog.setAttribute('aria-labelledby', 'req-title');
+  });
+  form.addEventListener('submit', (event) => {
+    const trimmed = name.value.trim();
+    if (!trimmed) {
+      event.preventDefault();
+      name.setCustomValidity(texts.nameMissing);
+      name.reportValidity();
+      return;
+    }
+    name.value = trimmed;
+    ['Introduced by', 'And by', 'About'].forEach((n) => { const f = form.elements[n]; f.value = f.value.trim(); });
+    submitButton.disabled = true;
+    status.textContent = texts.sending;
+  });
+  if (location.hash === '#thanks') {
+    history.replaceState(null, '', location.pathname);
+    form.hidden = true;
+    confirmation.hidden = false;
+    dialog.setAttribute('aria-labelledby', confirmationTitle.id);
+    dialog.showModal();
+    confirmationTitle.focus();
+  } else if (location.hash === '#request') {
+    history.replaceState(null, '', location.pathname);
+    open();
+  }
+  window.addEventListener('pageshow', () => { submitButton.disabled = false; status.textContent = ''; });
+})();
+</script>
+</body>
+</html>

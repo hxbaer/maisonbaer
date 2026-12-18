@@ -1,0 +1,22 @@
+# Seite "Mitgliedschaft" (Deutsch). Bearbeitung über Pages CMS (app.pagescms.org).
+eyebrow: Mitgliedschaft
+heading_1: Auf Empfehlung
+heading_2: von zwei.
+paragraphs:
+- Ein neues Mitglied wird von <em>zwei</em> Personen empfohlen, die bereits am Tisch gesessen haben. Direkte Anfragen lesen wir sorgfältig und beantworten sie persönlich.
+- Die Einladungen gehen für jeden Abend einige Wochen im Voraus hinaus.
+button: Anfragen
+request_email: membership@maisonbaer.ch
+label_name: Name
+label_email: E-Mail
+label_intro_1: Empfohlen von
+label_intro_2: Und von
+label_about: Ein paar Worte über Sie
+send: Anfrage senden
+sending: Wird gesendet…
+name_missing: Bitte geben Sie Ihren Namen ein.
+thanks_title: Vielen Dank.
+thanks_text: Sie hören von uns.
+seo:
+  title: Mitgliedschaft · Maison Baer – Privater Dinner Club in Zürich
+  description: Die Mitgliedschaft bei Maison Baer erfolgt auf Empfehlung. Fragen Sie einen Platz am Tisch dieses privaten Dinner Clubs in Zürich an.

@@ -1,7 +1,9 @@
-# Fehlerseite (404) von maisonbaer.ch. Bearbeitung über Pages CMS (app.pagescms.org).
+# Fehlerseite (404), zweisprachig. Bearbeitung über Pages CMS (app.pagescms.org).
 seo_title: Page not found · Maison Baer
 eyebrow: "404"
 heading_1: This seat
 heading_2: is not set.
 text: The page you were looking for does not exist. The table is still here.
+text_de: Diese Seite gibt es nicht. Der Tisch steht noch.
 button: Back to the club
+button_de: Zurück zum Club

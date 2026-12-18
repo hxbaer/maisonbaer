@@ -1,0 +1,41 @@
+{%- comment -%} Kopfzeile. Erwartet: S (Menütexte der Sprache), p (Pfad-Präfix: leer oder /de), page.ref, page.en_url, page.de_url {%- endcomment -%}
+{%- capture langswitch -%}
+<span class="lang"><a href="{{ page.en_url | default: '/' }}" hreflang="en" lang="en"{% if page.lang != "de" %} aria-current="true"{% endif %}>EN</a> · <a href="{{ page.de_url | default: '/de/' }}" hreflang="de" lang="de"{% if page.lang == "de" %} aria-current="true"{% endif %}>DE</a></span>
+{%- endcapture -%}
+<header class="hd cap">
+  <nav aria-label="{{ S.menu_label | escape }}">
+    <a href="{{ p }}/"{% if page.ref == "home" %} aria-current="page"{% endif %}>{{ S.nav_club | escape }}</a>
+    <a href="{{ p }}/history.html"{% if page.ref == "history" %} aria-current="page"{% endif %}>{{ S.nav_history | escape }}</a>
+    <a href="{{ p }}/membership.html"{% if page.ref == "membership" %} aria-current="page"{% endif %}>{{ S.nav_membership | escape }}</a>
+  </nav>
+  <a class="home" href="{{ p }}/" aria-label="Maison Baer"><span class="mono" aria-hidden="true">MB</span></a>
+  <div class="side">
+    <a href="{{ p }}/membership.html#request" data-request>{{ S.nav_enquiries | escape }}</a>
+    {{ langswitch }}
+  </div>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="{{ S.menu_label | escape }}" data-label-open="{{ S.menu_label | escape }}" data-label-close="{{ S.close_label | escape }}"><span></span><span></span></button>
+</header>
+<div class="sheet" id="sheet">
+  <ul>
+    <li><a href="{{ p }}/"{% if page.ref == "home" %} aria-current="page"{% endif %}>{{ S.nav_club | escape }}</a></li>
+    <li><a href="{{ p }}/history.html"{% if page.ref == "history" %} aria-current="page"{% endif %}>{{ S.nav_history | escape }}</a></li>
+    <li><a href="{{ p }}/membership.html"{% if page.ref == "membership" %} aria-current="page"{% endif %}>{{ S.nav_membership | escape }}</a></li>
+    <li><a href="{{ p }}/membership.html#request" data-request>{{ S.nav_enquiries | escape }}</a></li>
+  </ul>
+  <div class="foot cap">{{ langswitch }}<span class="gold">Zürich</span></div>
+</div>
+<script>
+(() => {
+  const b = document.querySelector('.burger');
+  const sheet = document.getElementById('sheet');
+  const set = (open) => {
+    document.body.classList.toggle('menu-open', open);
+    b.setAttribute('aria-expanded', open);
+    b.setAttribute('aria-label', open ? b.dataset.labelClose : b.dataset.labelOpen);
+  };
+  b.addEventListener('click', () => set(!document.body.classList.contains('menu-open')));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  matchMedia('(min-width:901px)').addEventListener('change', () => set(false));
+})();
+</script>

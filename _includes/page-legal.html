@@ -1,0 +1,36 @@
+{%- include setup.html -%}
+{%- assign d = L.legal -%}{%- assign seo_title = d.seo_title -%}{%- assign seo_description = nil -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+{% include head.html %}
+<meta name="robots" content="noindex,follow">
+<style>
+.legal{max-width:1320px;width:100%;margin:0 auto;padding:180px var(--pad) 120px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.legal h1{grid-column:1 / -1;font-family:var(--serif);font-weight:400;font-size:clamp(52px,6vw,84px);line-height:1;margin-bottom:32px}
+.legal .docs{grid-column:4 / span 7}
+.legal section{border-top:1px solid var(--line);padding:30px 0}
+.legal h2{margin-bottom:14px}
+.legal p,.legal address{font-size:16px;line-height:1.8;color:var(--muted);font-style:normal}
+.legal p+p{margin-top:12px}
+.legal a{border-bottom:1px solid var(--line)}
+@media (max-width:900px){.legal{padding:130px var(--pad) 72px}.legal .docs{grid-column:1 / -1}}
+</style>
+</head>
+<body>
+{% include header.html %}
+<main>
+  <div class="legal">
+    <h1>{{ d.title | escape }}</h1>
+    <div class="docs">
+      {%- for sec in d.sections %}
+      <section>
+        <h2 class="cap gold">{{ sec.heading | escape }}</h2>{{ sec.body }}
+      </section>
+      {%- endfor %}
+    </div>
+  </div>
+</main>
+{% include footer.html %}
+</body>
+</html>

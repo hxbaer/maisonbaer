@@ -1,0 +1,99 @@
+{%- include setup.html -%}
+{%- assign d = L.home -%}{%- assign seo_title = d.seo.title -%}{%- assign seo_description = d.seo.description -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+{% include head.html %}
+<meta name="robots" content="index,follow">
+<link rel="preload" as="image" href="{{ I.home_hero.image }}" fetchpriority="high">
+<style>
+.hero{position:relative;height:min(860px,100vh);height:min(860px,100svh);min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0 var(--pad) 88px}
+.hero>img,.band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>img{object-position:center 55%}
+.hero::before,.band::before{content:"";position:absolute;inset:0;background:rgba(8,16,13,.58);z-index:1}
+.hero>*:not(img),.band>*:not(img){position:relative;z-index:2}
+.hero .cap{margin-bottom:18px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,9.2vw,132px);line-height:.92;letter-spacing:-.01em}
+.hero .tag{margin-top:22px;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(22px,2.1vw,30px)}
+.statement{max-width:1080px;margin:0 auto;padding:150px var(--pad);display:flex;flex-direction:column;align-items:center;gap:34px;text-align:center}
+.statement img{width:64px}
+.statement p{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.2vw,46px);line-height:1.3}
+.statement .rule{width:1px;height:64px;background:var(--gold)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--bg2)}
+.split>img{width:100%;height:clamp(460px,50vw,720px);object-fit:cover}
+.split .tx{padding:96px 88px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.split .text{max-width:440px}
+.band{position:relative;height:640px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.band blockquote{max-width:900px;padding:0 var(--pad);text-align:center;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(32px,3.8vw,54px);line-height:1.2}
+.mem{max-width:1320px;margin:0 auto;padding:140px var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.mem .l{grid-column:span 6;display:flex;flex-direction:column;gap:26px}
+.mem .r{grid-column:8 / span 5;display:flex;flex-direction:column;gap:28px}
+.mem h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,5vw,72px);line-height:1}
+@media (max-width:900px){
+  .hero{padding-bottom:56px}
+  .hero .cap{margin-bottom:14px}
+  .statement{padding:88px var(--pad);gap:26px}
+  .statement img{width:52px}
+  .split{grid-template-columns:1fr}
+  .split>img{height:420px}
+  .split .tx{padding:56px var(--pad) 64px;gap:18px}
+  .split.rev .tx{order:2}
+  .band{height:480px}
+  .mem{padding:80px var(--pad);display:flex;flex-direction:column;align-items:stretch;gap:20px}
+}
+</style>
+</head>
+<body>
+{% include header.html %}
+<main>
+  <section class="hero">
+    <img src="{{ I.home_hero.image }}" alt="{{ I.home_hero[alt_key] | escape }}" width="2400" height="1600" fetchpriority="high">
+    <p class="cap gold">{{ d.eyebrow | escape }}</p>
+    <h1>Maison Baer</h1>
+    <p class="tag">{{ d.tagline | escape }}</p>
+  </section>
+
+  <section class="statement">
+    <img src="/img/maison-baer-wappen.webp" alt="{% if page.lang == 'de' %}Wappen von Maison Baer{% else %}The arms of Maison Baer{% endif %}" width="344" height="500" loading="lazy">
+    <p>{{ d.statement | escape }}</p>
+    <span class="rule" aria-hidden="true"></span>
+  </section>
+
+  <section class="split">
+    <img src="{{ I.home_club.image }}" alt="{{ I.home_club[alt_key] | escape }}" width="1500" height="2250" loading="lazy" style="object-position:center 60%">
+    <div class="tx">
+      <p class="cap gold">{{ d.club_eyebrow | escape }}</p>
+      <h2 class="h2">{{ d.club_heading_1 | escape }}<br><em>{{ d.club_heading_2 | escape }}</em></h2>
+      <p class="text">{{ d.club_text | escape }}</p>
+    </div>
+  </section>
+
+  <section class="split rev">
+    <div class="tx">
+      <p class="cap gold">{{ d.history_eyebrow | escape }}</p>
+      <h2 class="h2">{{ d.history_heading_1 | escape }}<br><em>{{ d.history_heading_2 | escape }}</em></h2>
+      <p class="text">{{ d.history_text | escape }}</p>
+      <a class="cap link" href="{{ p }}/history.html">{{ d.history_link | escape }}</a>
+    </div>
+    <img src="{{ I.home_history.image }}" alt="{{ I.home_history[alt_key] | escape }}" width="1400" height="933" loading="lazy">
+  </section>
+
+  <section class="band">
+    <img src="{{ I.home_quote.image }}" alt="{{ I.home_quote[alt_key] | escape }}" width="2400" height="1600" loading="lazy">
+    <blockquote>{{ d.quote | escape }}</blockquote>
+  </section>
+
+  <section class="mem">
+    <div class="l">
+      <p class="cap gold">{{ d.membership_eyebrow | escape }}</p>
+      <h2>{{ d.membership_heading_1 | escape }}<br><em>{{ d.membership_heading_2 | escape }}</em></h2>
+    </div>
+    <div class="r">
+      <p class="text">{{ d.membership_text | escape }}</p>
+      <a class="cap btn" href="{{ p }}/membership.html#request">{{ S.nav_enquiries | escape }}</a>
+    </div>
+  </section>
+</main>
+{% include footer.html %}
+</body>
+</html>

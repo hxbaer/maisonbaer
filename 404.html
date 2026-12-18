@@ -1,33 +1,34 @@
 ---
 layout: null
 permalink: /404.html
+lang: en
+ref: notfound
 ---
-{%- assign d = site.data.notfound -%}
+{%- include setup.html -%}
+{%- assign d = site.data.notfound -%}{%- assign seo_title = d.seo_title -%}{%- assign seo_description = nil -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
 {% include head.html %}
-<title>{{ d.seo_title | escape }}</title>
 <meta name="robots" content="noindex">
 <style>
-.nf{padding-top:96px;padding-bottom:120px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
-.nf img{width:96px;height:auto}
-.nf h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,9vw,128px);line-height:.92;letter-spacing:-.03em}
-.nf h1 em{color:var(--red)}
-.nf .body{max-width:460px}
-@media (max-width:900px){.nf{padding-top:48px;padding-bottom:72px}}
+.nf{flex:1;padding:170px var(--pad) 120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center}
+.nf img{width:64px}
+.nf h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,8vw,112px);line-height:.95}
+.nf .text{max-width:460px}
+.nf .text span{display:block;margin-top:.4em}
+.nf .btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+@media (max-width:900px){.nf{padding:130px var(--pad) 72px}}
 </style>
 </head>
 <body>
-{% include nav.html %}
-<main>
-  <section class="wrap nf">
-    <img src="/img/maison-baer-wappen.webp" alt="" width="344" height="500">
-    <p class="eyebrow">{{ d.eyebrow | escape }}</p>
-    <h1>{{ d.heading_1 | escape }}<br><em>{{ d.heading_2 | escape }}</em></h1>
-    <p class="body">{{ d.text | escape }}</p>
-    <a class="pill" href="/">{{ d.button | escape }}</a>
-  </section>
+{% include header.html %}
+<main class="nf">
+  <img src="/img/maison-baer-wappen.webp" alt="" width="344" height="500">
+  <p class="cap gold">{{ d.eyebrow | escape }}</p>
+  <h1>{{ d.heading_1 | escape }}<br><em>{{ d.heading_2 | escape }}</em></h1>
+  <p class="text">{{ d.text | escape }}<span lang="de">{{ d.text_de | escape }}</span></p>
+  <div class="btns"><a class="cap btn" href="/">{{ d.button | escape }}</a><a class="cap btn" href="/de/" lang="de">{{ d.button_de | escape }}</a></div>
 </main>
 {% include footer.html %}
 </body>

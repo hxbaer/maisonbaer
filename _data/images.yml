@@ -1,0 +1,25 @@
+# Bilder von maisonbaer.ch – gelten für beide Sprachen. Bearbeitung über Pages CMS (app.pagescms.org).
+home_hero:
+  image: /img/maison-baer-salon.webp
+  alt_en: A dark dining room with set tables and warm hanging lamps
+  alt_de: Ein dunkler Speisesaal mit gedeckten Tischen und warmen Hängelampen
+home_club:
+  image: /img/maison-baer-kueche.webp
+  alt_en: A dish being plated with tweezers
+  alt_de: Ein Teller wird mit der Pinzette angerichtet
+home_history:
+  image: /img/maison-baer-grossmuenster.webp
+  alt_en: The Grossmünster and Lake Zurich from above
+  alt_de: Das Grossmünster und der Zürichsee von oben
+home_quote:
+  image: /img/maison-baer-whisky.webp
+  alt_en: A glass of whisky on dark wood
+  alt_de: Ein Glas Whisky auf dunklem Holz
+history_hero:
+  image: /img/maison-baer-limmat.webp
+  alt_en: The Limmat with St. Peter in Zürich
+  alt_de: Die Limmat mit St. Peter in Zürich
+membership:
+  image: /img/maison-baer-lampen.webp
+  alt_en: Hanging lamps above set tables in a dark dining room
+  alt_de: Hängelampen über gedeckten Tischen in einem dunklen Speisesaal

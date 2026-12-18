@@ -1,0 +1,56 @@
+{%- include setup.html -%}
+{%- assign d = L.history -%}{%- assign seo_title = d.seo.title -%}{%- assign seo_description = d.seo.description -%}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+{% include head.html %}
+<meta name="robots" content="index,follow">
+<style>
+.phero{position:relative;height:min(720px,86vh);height:min(720px,86svh);min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0 var(--pad) 80px}
+.phero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.phero::before{content:"";position:absolute;inset:0;background:rgba(8,16,13,.6);z-index:1}
+.phero>*:not(img){position:relative;z-index:2}
+.phero .cap{margin-bottom:18px}
+.phero h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,7vw,104px);line-height:.98}
+.story{max-width:760px;margin:0 auto;padding:130px var(--pad) 120px;display:flex;flex-direction:column;align-items:center;gap:40px}
+.story img{width:64px}
+.story .text{font-size:18px;color:var(--muted)}
+.story .text p:first-child{font-family:var(--serif);font-weight:300;font-size:clamp(28px,2.8vw,38px);line-height:1.3;color:var(--ink);text-align:center;margin-bottom:.8em}
+.story .text p:first-child em{font-style:italic}
+.qband{background:var(--bg2);padding:120px var(--pad);text-align:center}
+.qband blockquote{max-width:900px;margin:0 auto;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(32px,3.8vw,54px);line-height:1.2}
+.next{padding:100px var(--pad) 120px;display:flex;justify-content:center}
+.next .btn{align-self:center}
+@media (max-width:900px){
+  .phero{padding-bottom:56px}
+  .story{padding:80px var(--pad);gap:28px}
+  .story .text{font-size:16px}
+  .qband{padding:80px var(--pad)}
+  .next{padding:72px var(--pad) 88px}
+}
+</style>
+</head>
+<body>
+{% include header.html %}
+<main>
+  <section class="phero">
+    <img src="{{ I.history_hero.image }}" alt="{{ I.history_hero[alt_key] | escape }}" width="2000" height="1333" fetchpriority="high">
+    <p class="cap gold">{{ d.eyebrow | escape }}</p>
+    <h1>{{ d.heading_1 | escape }}<br><em>{{ d.heading_2 | escape }}</em></h1>
+  </section>
+  <section class="story">
+    <img src="/img/maison-baer-wappen.webp" alt="{% if page.lang == 'de' %}Wappen von Maison Baer{% else %}The arms of Maison Baer{% endif %}" width="344" height="500" loading="lazy">
+    <div class="text">
+      {%- for para in d.paragraphs %}
+      <p>{{ para }}</p>
+      {%- endfor %}
+    </div>
+  </section>
+  <section class="qband">
+    <blockquote>{{ d.quote | escape }}</blockquote>
+  </section>
+  <div class="next"><a class="cap btn" href="{{ p }}/membership.html">{{ d.membership_link | escape }}</a></div>
+</main>
+{% include footer.html %}
+</body>
+</html>

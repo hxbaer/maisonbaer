@@ -1,6 +1,8 @@
-<footer class="foot">
-  <div class="wrap bar">
-    <span>{{ site.data.site.footer_text | escape }}</span>
-    <a href="/legal.html"{% if include.current == "legal.html" %} aria-current="page"{% endif %}>{{ site.data.site.legal_label | escape }}</a>
+{%- comment -%} Fusszeile. Erwartet: S, p, page.ref {%- endcomment -%}
+<footer class="ft cap">
+  <div class="in">
+    <span>{{ S.footer_text | escape }}</span>
+    <span class="c"><span class="mono" aria-hidden="true">MB</span></span>
+    <span class="r"><a class="mail" href="mailto:membership@maisonbaer.ch">membership@maisonbaer.ch</a><a href="{{ p }}/legal.html"{% if page.ref == "legal" %} aria-current="page"{% endif %}>{{ S.legal_label | escape }}</a></span>
   </div>
 </footer>

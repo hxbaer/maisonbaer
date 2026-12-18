@@ -1,4 +1,5 @@
 # Pages CMS – https://app.pagescms.org (Login mit GitHub, Repo hxbaer/maisonbaer wählen)
+# Jeder Text gibt es zweimal: Englisch (/) und Deutsch (/de/). Bilder gelten für beide Sprachen.
 media:
   input: img
   output: /img
@@ -8,166 +9,125 @@ media:
   - jpeg
   - png
 content:
-- name: club
-  label: The Club (Startseite)
+- name: home_en
+  label: Startseite (Englisch)
   type: file
-  path: _data/club.yml
-  fields:
+  path: _data/en/home.yml
+  fields: &id001
+  - name: eyebrow
+    label: Kleintitel über «Maison Baer»
+    type: string
+  - name: tagline
+    label: Satz unter «Maison Baer»
+    type: string
+  - name: statement
+    label: Grosser Satz unter dem Wappen
+    type: text
+  - name: club_eyebrow
+    label: I · Club – Kleintitel
+    type: string
+  - name: club_heading_1
+    label: I · Club – Überschrift Zeile 1
+    type: string
+  - name: club_heading_2
+    label: I · Club – Überschrift Zeile 2 (kursiv)
+    type: string
+  - name: club_text
+    label: I · Club – Text
+    type: text
+  - name: history_eyebrow
+    label: II · Geschichte – Kleintitel
+    type: string
+  - name: history_heading_1
+    label: II · Geschichte – Überschrift Zeile 1
+    type: string
+  - name: history_heading_2
+    label: II · Geschichte – Überschrift Zeile 2 (kursiv)
+    type: string
+  - name: history_text
+    label: II · Geschichte – Text
+    type: text
+  - name: history_link
+    label: II · Geschichte – Linktext
+    type: string
+  - name: quote
+    label: Zitat über dem Whisky-Bild
+    type: text
+  - name: membership_eyebrow
+    label: III · Mitgliedschaft – Kleintitel
+    type: string
+  - name: membership_heading_1
+    label: III · Mitgliedschaft – Überschrift Zeile 1
+    type: string
+  - name: membership_heading_2
+    label: III · Mitgliedschaft – Überschrift Zeile 2 (kursiv)
+    type: string
+  - name: membership_text
+    label: III · Mitgliedschaft – Text
+    type: text
+  - &id002
+    name: seo
+    label: SEO
+    type: object
+    fields:
+    - name: title
+      label: Seitentitel (Browser-Tab und Google)
+      type: string
+    - name: description
+      label: Beschreibung für Google und Link-Vorschauen
+      type: text
+- name: home_de
+  label: Startseite (Deutsch)
+  type: file
+  path: _data/de/home.yml
+  fields: *id001
+- name: history_en
+  label: Geschichte (Englisch)
+  type: file
+  path: _data/en/history.yml
+  fields: &id003
+  - name: eyebrow
+    label: Kleintitel
+    type: string
   - name: heading_1
     label: Überschrift Zeile 1
     type: string
   - name: heading_2
-    label: Überschrift Zeile 2 (rot, kursiv)
+    label: Überschrift Zeile 2 (kursiv)
     type: string
-  - name: intro
-    label: Kurztext neben der Überschrift
-    type: text
-  - name: hero_image
-    label: Grosses Bild oben
-    type: object
-    fields:
-    - name: image
-      label: Bild
-      type: image
-      description: Querformat, mind. 2000 px breit, WebP.
-    - name: alt
-      label: Bildbeschreibung (Alt-Text)
-      type: string
-  - name: band_text
-    label: Satz im roten Band
-    type: string
-  - name: club_eyebrow
-    label: The Club – Kleintitel
-    type: string
-  - name: club_heading
-    label: The Club – Überschrift
-    type: string
-  - &id001
+  - &id004
     name: paragraphs
     label: Absätze
     type: text
     list: true
     description: Einfaches HTML erlaubt, z.B. <em>kursiv</em>.
-  - name: club_image
-    label: The Club – Bild
-    type: object
-    fields:
-    - name: image
-      label: Bild
-      type: image
-      description: Querformat 3:2, ca. 1600 px breit, WebP.
-    - name: alt
-      label: Bildbeschreibung (Alt-Text)
-      type: string
-  - name: history_eyebrow
-    label: History – Kleintitel
-    type: string
-  - name: history_heading
-    label: History – Überschrift
-    type: string
-  - name: history_text
-    label: History – Text
-    type: text
-  - name: history_link
-    label: History – Linktext
-    type: string
-  - name: history_image
-    label: History – Bild im Bogen
-    type: object
-    fields:
-    - name: image
-      label: Bild
-      type: image
-      description: Hochformat oder Quadrat, ca. 1400 px, WebP.
-    - name: alt
-      label: Bildbeschreibung (Alt-Text)
-      type: string
-  - name: membership_eyebrow
-    label: Membership – Kleintitel
-    type: string
-  - name: membership_heading_1
-    label: Membership – Überschrift
-    type: string
-  - name: membership_heading_2
-    label: Membership – rotes Wort
-    type: string
-  - name: membership_link
-    label: Membership – Linktext
-    type: string
-  - name: membership_text
-    label: Membership – Text
-    type: text
-  - name: seo
-    label: SEO & Teilen
-    type: object
-    fields:
-    - name: title
-      label: Seitentitel
-      type: string
-    - name: description
-      label: Beschreibung für Google
-      type: text
-    - name: share_description
-      label: Beschreibung in Link-Vorschauen
-      type: string
-    - name: share_image
-      label: Pfad zum Vorschaubild
-      type: string
-      description: 1200 × 630 px; Standard /og.jpg
-- name: history
-  label: History
-  type: file
-  path: _data/history.yml
-  fields:
-  - name: eyebrow
-    label: Kleintitel
-    type: string
-  - name: heading
-    label: Überschrift
-    type: string
-  - *id001
   - name: quote
-    label: Zitat im roten Band
+    label: Zitat
     type: text
   - name: membership_link
-    label: Link zu Membership – Text
+    label: Button zur Mitgliedschaft
     type: string
-  - name: image
-    label: Grosses Bild
-    type: object
-    fields:
-    - name: image
-      label: Bild
-      type: image
-      description: Querformat, mind. 2000 px breit, WebP.
-    - name: alt
-      label: Bildbeschreibung (Alt-Text)
-      type: string
-  - name: seo
-    label: SEO
-    type: object
-    fields:
-    - name: title
-      label: Seitentitel
-      type: string
-    - name: description
-      label: Beschreibung für Google
-      type: text
-- name: membership
-  label: Membership
+  - *id002
+- name: history_de
+  label: Geschichte (Deutsch)
   type: file
-  path: _data/membership.yml
-  fields:
+  path: _data/de/history.yml
+  fields: *id003
+- name: membership_en
+  label: Mitgliedschaft (Englisch)
+  type: file
+  path: _data/en/membership.yml
+  fields: &id005
   - name: eyebrow
     label: Kleintitel
     type: string
   - name: heading_1
-    label: Überschrift
+    label: Überschrift Zeile 1
     type: string
   - name: heading_2
-    label: Rotes Wort
+    label: Überschrift Zeile 2 (kursiv)
     type: string
-  - *id001
+  - *id004
   - name: button
     label: Button- und Formulartitel
     type: string
@@ -175,14 +135,29 @@ content:
     label: Empfänger der Anfragen
     type: string
     description: Läuft über FormSubmit. Eine neue Adresse muss nach der ersten Anfrage per Bestätigungsmail freigeschaltet werden.
+  - name: label_name
+    label: Formular – Feld Name
+    type: string
+  - name: label_email
+    label: Formular – Feld E-Mail
+    type: string
   - name: label_intro_1
-    label: Formular – Feld «Introduced by»
+    label: Formular – Feld erste Empfehlung
     type: string
   - name: label_intro_2
-    label: Formular – zweites Feld «And by»
+    label: Formular – Feld zweite Empfehlung
     type: string
   - name: label_about
     label: Formular – Feld über sich
+    type: string
+  - name: send
+    label: Formular – Senden-Button
+    type: string
+  - name: sending
+    label: Formular – Meldung beim Senden
+    type: string
+  - name: name_missing
+    label: Formular – Hinweis, wenn der Name fehlt
     type: string
   - name: thanks_title
     label: Danke-Titel
@@ -190,71 +165,140 @@ content:
   - name: thanks_text
     label: Danke-Text
     type: string
-  - name: image
-    label: Grosses Bild (Bogen)
-    type: object
-    fields:
-    - name: image
-      label: Bild
-      type: image
-      description: Querformat 3:2, ca. 1600 px, WebP.
-    - name: alt
-      label: Bildbeschreibung (Alt-Text)
-      type: string
-  - name: image_2
-    label: Kleines Bild
-    type: object
-    fields:
-    - name: image
-      label: Bild
-      type: image
-      description: Querformat, ca. 1400 px, WebP.
-    - name: alt
-      label: Bildbeschreibung (Alt-Text)
-      type: string
-  - name: seo
-    label: SEO
-    type: object
-    fields:
-    - name: title
-      label: Seitentitel
-      type: string
-    - name: description
-      label: Beschreibung für Google
-      type: text
-- name: site
-  label: Menü & Footer
+  - *id002
+- name: membership_de
+  label: Mitgliedschaft (Deutsch)
   type: file
-  path: _data/site.yml
+  path: _data/de/membership.yml
+  fields: *id005
+- name: images
+  label: Bilder (beide Sprachen)
+  type: file
+  path: _data/images.yml
   fields:
-  - name: nav
-    label: Menüpunkte
+  - name: home_hero
+    label: Startseite – grosses Bild oben
     type: object
-    list: true
     fields:
-    - name: label
-      label: Text
+    - name: image
+      label: Bild
+      type: image
+      description: Querformat, mind. 2400 px breit, dunkel, WebP.
+    - name: alt_en
+      label: Bildbeschreibung Englisch (Alt-Text)
       type: string
-    - name: page
-      label: Seite
-      type: select
-      options:
-        values:
-        - index.html
-        - history.html
-        - membership.html
-        - legal.html
+    - name: alt_de
+      label: Bildbeschreibung Deutsch (Alt-Text)
+      type: string
+  - name: home_club
+    label: Startseite – Bild bei «I · Club»
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Hochformat, ca. 1500 px breit, WebP.
+    - name: alt_en
+      label: Bildbeschreibung Englisch (Alt-Text)
+      type: string
+    - name: alt_de
+      label: Bildbeschreibung Deutsch (Alt-Text)
+      type: string
+  - name: home_history
+    label: Startseite – Bild bei «II · Geschichte»
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Quer- oder Hochformat, ca. 1400 px, WebP.
+    - name: alt_en
+      label: Bildbeschreibung Englisch (Alt-Text)
+      type: string
+    - name: alt_de
+      label: Bildbeschreibung Deutsch (Alt-Text)
+      type: string
+  - name: home_quote
+    label: Startseite – Bild hinter dem Zitat
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Querformat, mind. 2400 px breit, dunkel, WebP.
+    - name: alt_en
+      label: Bildbeschreibung Englisch (Alt-Text)
+      type: string
+    - name: alt_de
+      label: Bildbeschreibung Deutsch (Alt-Text)
+      type: string
+  - name: history_hero
+    label: Geschichte – grosses Bild oben
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Querformat, mind. 2000 px breit, WebP.
+    - name: alt_en
+      label: Bildbeschreibung Englisch (Alt-Text)
+      type: string
+    - name: alt_de
+      label: Bildbeschreibung Deutsch (Alt-Text)
+      type: string
+  - name: membership
+    label: Mitgliedschaft – Bild
+    type: object
+    fields:
+    - name: image
+      label: Bild
+      type: image
+      description: Hochformat 3:4, ca. 1200 px breit, WebP.
+    - name: alt_en
+      label: Bildbeschreibung Englisch (Alt-Text)
+      type: string
+    - name: alt_de
+      label: Bildbeschreibung Deutsch (Alt-Text)
+      type: string
+- name: site_en
+  label: Menü & Footer (Englisch)
+  type: file
+  path: _data/en/site.yml
+  fields: &id006
+  - name: nav_club
+    label: Menü – Club
+    type: string
+  - name: nav_history
+    label: Menü – Geschichte
+    type: string
+  - name: nav_membership
+    label: Menü – Mitgliedschaft
+    type: string
+  - name: nav_enquiries
+    label: Menü – Anfragen
+    type: string
+  - name: menu_label
+    label: Menü-Knopf (Handy, für Screenreader)
+    type: string
+  - name: close_label
+    label: Schliessen (für Screenreader)
+    type: string
   - name: footer_text
     label: Footer-Zeile
     type: string
   - name: legal_label
-    label: Text des Legal-Links im Footer
+    label: Footer – Link zu Impressum/Legal
     type: string
-- name: legal
-  label: Legal Notice
+- name: site_de
+  label: Menü & Footer (Deutsch)
   type: file
-  path: _data/legal.yml
-  fields:
+  path: _data/de/site.yml
+  fields: *id006
+- name: legal_en
+  label: Impressum / Legal (Englisch)
+  type: file
+  path: _data/en/legal.yml
+  fields: &id007
   - name: title
     label: Überschrift
     type: string
@@ -272,8 +316,13 @@ content:
     - name: body
       label: Text
       type: rich-text
+- name: legal_de
+  label: Impressum / Legal (Deutsch)
+  type: file
+  path: _data/de/legal.yml
+  fields: *id007
 - name: notfound
-  label: Fehlerseite (404)
+  label: Fehlerseite 404 (zweisprachig)
   type: file
   path: _data/notfound.yml
   fields:
@@ -287,11 +336,17 @@ content:
     label: Überschrift Zeile 1
     type: string
   - name: heading_2
-    label: Überschrift Zeile 2 (rot)
+    label: Überschrift Zeile 2 (kursiv)
     type: string
   - name: text
-    label: Text
+    label: Text Englisch
+    type: text
+  - name: text_de
+    label: Text Deutsch
     type: text
   - name: button
-    label: Button
+    label: Button Englisch
+    type: string
+  - name: button_de
+    label: Button Deutsch
     type: string
