@@ -61,7 +61,7 @@ layout: null
     </div>
   </section>
   <section class="quote"><div class="wrap"><p>{{ d.quote | escape }}</p></div></section>
-  <div class="wrap back"><a class="pill" href="/membership.html#request">{{ site.data.site.nav_button | escape }}</a></div>
+  <div class="wrap back"><a class="more" href="/membership.html">{{ d.membership_link | escape }} →</a></div>
 </main>
 {% include footer.html current="history.html" %}
 </body>

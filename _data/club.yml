@@ -5,11 +5,7 @@ intro: A private dinner club in Zürich, for people who would rather listen than
 hero_image:
   image: /img/maison-baer-tafel.webp
   alt: A long table set for dinner, with candles and white plates
-ticker:
-- A menu never served twice
-- Rather listen than impress
-- The name and arms of an old Zürich family
-- By introduction only
+band_text: Rather listen than impress.
 club_eyebrow: The Club
 club_heading: A conversation that decides for itself when it ends.
 paragraphs:
@@ -17,8 +13,8 @@ paragraphs:
 - 'The idea is simple: to bring together people who would rather listen than impress.'
 - Membership is offered <em>on request</em>, through those already at the table.
 club_image:
-  image: /img/maison-baer-abend.webp
-  alt: Friends laughing at a table in candlelight
+  image: /img/maison-baer-kerzen.webp
+  alt: Candles and glasses on a table laid with linen
 history_eyebrow: History
 history_heading: The name and arms of an old Zürich family.
 history_text: The people most worth knowing rarely meet by chance. The club brings them to the same table. Not to network, but to talk.
@@ -29,6 +25,7 @@ history_image:
 membership_eyebrow: Membership
 membership_heading_1: Introduced by
 membership_heading_2: two.
+membership_link: About membership
 membership_text: A new member is introduced by two who have already sat at the table. Invitations are sent for each evening, a few weeks ahead.
 seo:
   title: Maison Baer – Private Dinner Club in Zürich, Switzerland

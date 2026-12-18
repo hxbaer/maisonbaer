@@ -24,7 +24,7 @@ layout: null
 .mem h1 em{color:var(--red)}
 .mem .body{max-width:500px}
 .mem .pics{grid-column:8 / span 5;position:relative;aspect-ratio:4/5}
-.mem .pics .a{position:absolute;right:0;top:0;width:82%;height:78%;object-fit:cover;border-radius:220px 220px 20px 20px}
+.mem .pics .a{position:absolute;right:0;top:0;width:70%;height:86%;object-fit:cover;border-radius:220px 220px 20px 20px}
 .mem .pics .b{position:absolute;left:0;bottom:0;width:48%;height:40%;object-fit:cover;border-radius:20px;border:8px solid var(--paper)}
 /* request form in a small window */
 .req{margin:auto;border:0;border-radius:24px;padding:0;width:min(480px,calc(100% - 32px));background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(26,26,26,.25)}
@@ -32,8 +32,9 @@ layout: null
 .req form,.req .done{padding:44px 40px 36px;display:flex;flex-direction:column;gap:14px}
 .req h2{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;margin-bottom:8px}
 .req label{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.req input{width:100%;font:400 17px/1.4 var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:6px}
-.req input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.req input,.req textarea{width:100%;font:400 17px/1.4 var(--sans);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:6px}
+.req input:focus,.req textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+.req textarea{resize:vertical;min-height:96px}
 .req button[type=submit]{margin-top:8px;width:100%}
 .req .msg{font-size:15px;color:var(--muted);min-height:20px;text-align:center}
 .req .x{position:absolute;top:14px;right:16px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:var(--ink);cursor:pointer;border-radius:50%}
@@ -69,14 +70,16 @@ layout: null
     <button class="x" type="button" aria-label="Close" data-close>&times;</button>
     <form id="req-form" action="https://formsubmit.co/{{ d.request_email }}" method="POST">
       <h2 id="req-title">{{ d.button | escape }}</h2>
-      <input type="hidden" name="_subject" value="Request a Seat">
+      <input type="hidden" name="_subject" value="Maison Baer · Enquiry">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_next" value="https://www.maisonbaer.ch/membership.html#thanks">
       <div hidden><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
       <label for="f-name">Name</label><input id="f-name" type="text" name="Name" autocomplete="name" required>
       <label for="f-mail">E-mail</label><input id="f-mail" type="email" name="email" autocomplete="email" required>
-      <label for="f-intro">Introduced by</label><input id="f-intro" type="text" name="Introduced by">
+      <label for="f-intro">{{ d.label_intro_1 | escape }}</label><input id="f-intro" type="text" name="Introduced by">
+      <label for="f-intro2">{{ d.label_intro_2 | escape }}</label><input id="f-intro2" type="text" name="And by">
+      <label for="f-about">{{ d.label_about | escape }}</label><textarea id="f-about" name="About" rows="4" maxlength="1500"></textarea>
       <button class="pill" type="submit">Send request</button>
       <p class="msg" role="status"></p>
     </form>
@@ -121,8 +124,7 @@ layout: null
       return;
     }
     name.value = trimmed;
-    const intro = form.elements['Introduced by'];
-    intro.value = intro.value.trim();
+    ['Introduced by','And by','About'].forEach((n) => { const f = form.elements[n]; f.value = f.value.trim(); });
     submitButton.disabled = true;
     status.textContent = 'Sending…';
   });

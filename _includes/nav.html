@@ -5,7 +5,6 @@
       {%- for n in site.data.site.nav %}
       <a href="/{% if n.page != 'index.html' %}{{ n.page }}{% endif %}"{% if n.page == include.current %} aria-current="page"{% endif %}>{{ n.label | escape }}</a>
       {%- endfor %}
-      <a class="pill" href="/membership.html#request">{{ site.data.site.nav_button | escape }}</a>
     </nav>
   </div>
 </header>

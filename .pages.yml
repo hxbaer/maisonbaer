@@ -33,10 +33,9 @@ content:
     - name: alt
       label: Bildbeschreibung (Alt-Text)
       type: string
-  - name: ticker
-    label: Rotes Laufband
+  - name: band_text
+    label: Satz im roten Band
     type: string
-    list: true
   - name: club_eyebrow
     label: The Club – Kleintitel
     type: string
@@ -92,6 +91,9 @@ content:
   - name: membership_heading_2
     label: Membership – rotes Wort
     type: string
+  - name: membership_link
+    label: Membership – Linktext
+    type: string
   - name: membership_text
     label: Membership – Text
     type: text
@@ -127,6 +129,9 @@ content:
   - name: quote
     label: Zitat im roten Band
     type: text
+  - name: membership_link
+    label: Link zu Membership – Text
+    type: string
   - name: image
     label: Grosses Bild
     type: object
@@ -170,6 +175,15 @@ content:
     label: Empfänger der Anfragen
     type: string
     description: Läuft über FormSubmit. Eine neue Adresse muss nach der ersten Anfrage per Bestätigungsmail freigeschaltet werden.
+  - name: label_intro_1
+    label: Formular – Feld «Introduced by»
+    type: string
+  - name: label_intro_2
+    label: Formular – zweites Feld «And by»
+    type: string
+  - name: label_about
+    label: Formular – Feld über sich
+    type: string
   - name: thanks_title
     label: Danke-Titel
     type: string
@@ -230,9 +244,6 @@ content:
         - history.html
         - membership.html
         - legal.html
-  - name: nav_button
-    label: Roter Button im Menü
-    type: string
   - name: footer_text
     label: Footer-Zeile
     type: string

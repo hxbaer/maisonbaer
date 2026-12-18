@@ -25,13 +25,8 @@ layout: null
 .hero h1 em{color:var(--red)}
 .hero .intro{grid-column:10 / span 3;font-size:17px;line-height:1.6;color:var(--text)}
 .hero-img img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:20px}
-.ticker{margin-top:72px;background:var(--red);color:#fff;overflow:hidden}
-.ticker .track{display:flex;width:max-content;animation:tick 48s linear infinite}
-.ticker ul{display:flex;list-style:none;padding:22px 0;white-space:nowrap;font-family:var(--serif);font-style:italic;font-size:34px;line-height:1}
-.ticker li{padding:0 18px 0 0}
-.ticker li::after{content:"·";padding-left:18px}
-@keyframes tick{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}}
+.band{margin-top:72px;background:var(--red);color:#fff;text-align:center}
+.band p{padding:26px 24px;font-family:var(--serif);font-style:italic;font-size:38px;line-height:1.1}
 .club{padding-top:112px;padding-bottom:112px;align-items:center}
 .club img{grid-column:span 7;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
 .club .txt{grid-column:9 / span 4;display:flex;flex-direction:column;gap:20px}
@@ -44,13 +39,13 @@ layout: null
 .mem h2{font-family:var(--serif);font-weight:400;font-size:clamp(56px,7vw,96px);line-height:.95;letter-spacing:-.02em}
 .mem h2 em{color:var(--red)}
 .mem .body{max-width:520px}
-.mem .pill{margin-top:8px}
+.mem .more{margin-top:8px}
 @media (max-width:900px){
   .hero{padding-top:24px}
   .hero h1,.hero .intro{grid-column:1 / -1}
   .hero-img img{aspect-ratio:4/3}
-  .ticker{margin-top:48px}
-  .ticker ul{font-size:26px;padding:18px 0}
+  .band{margin-top:48px}
+  .band p{font-size:28px;padding:20px}
   .club,.hist .grid{padding-top:64px;padding-bottom:64px}
   .club img,.club .txt,.hist .txt,.hist .arch{grid-column:1 / -1}
   .hist .arch{border-radius:180px 180px 20px 20px}
@@ -68,12 +63,7 @@ layout: null
   <div class="wrap hero-img">
     <img src="{{ d.hero_image.image }}" alt="{{ d.hero_image.alt | escape }}" width="2000" height="1333" fetchpriority="high">
   </div>
-  <div class="ticker" aria-label="{{ d.ticker | join: ' · ' | escape }}">
-    <div class="track" aria-hidden="true">
-      <ul>{% for t in d.ticker %}<li>{{ t | escape }}</li>{% endfor %}</ul>
-      <ul>{% for t in d.ticker %}<li>{{ t | escape }}</li>{% endfor %}</ul>
-    </div>
-  </div>
+  <div class="band"><p>{{ d.band_text | escape }}</p></div>
   <section class="wrap grid club">
     <img src="{{ d.club_image.image }}" alt="{{ d.club_image.alt | escape }}" width="1600" height="1067" loading="lazy">
     <div class="txt">
@@ -102,7 +92,7 @@ layout: null
     <p class="eyebrow">{{ d.membership_eyebrow | escape }}</p>
     <h2>{{ d.membership_heading_1 | escape }} <em>{{ d.membership_heading_2 | escape }}</em></h2>
     <p class="body">{{ d.membership_text }}</p>
-    <a class="pill" href="/membership.html#request">{{ site.data.site.nav_button | escape }}</a>
+    <a class="more" href="/membership.html">{{ d.membership_link | escape }} →</a>
   </section>
 </main>
 {% include footer.html current="index.html" %}

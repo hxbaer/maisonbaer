@@ -5,16 +5,19 @@ heading_2: two.
 paragraphs:
 - A new member is introduced by <em>two</em> who have already sat at the table. Requests made directly are read with care and answered personally.
 - Invitations are sent for each evening, a few weeks ahead.
-button: Request a seat
+button: Enquiries
 request_email: membership@maisonbaer.ch
+label_intro_1: Introduced by
+label_intro_2: And by
+label_about: A few words about yourself
 thanks_title: Thank you
 thanks_text: You will hear from us.
 image:
-  image: /img/maison-baer-freunde.webp
-  alt: Friends at a candlelit dinner
+  image: /img/maison-baer-tafel-kerzen.webp
+  alt: A long table with tall candles, set for dinner
 image_2:
-  image: /img/maison-baer-anstossen.webp
-  alt: Two glasses of white wine raised for a toast
+  image: /img/maison-baer-serviette.webp
+  alt: A linen napkin with a sprig of herbs beside a candle
 seo:
   title: Membership · Maison Baer – Private Dinner Club in Zürich
   description: Membership at Maison Baer is by introduction. Request a seat at the table of this private dinner club in Zürich.
